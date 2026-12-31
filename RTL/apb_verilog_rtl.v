@@ -2,16 +2,16 @@
 
 module APB_slave_wait #(parameter cnt_w = 4)
 (
-    input             PCLK, PRESETn, PSEL,
-    input             PWRITE, PENABLE,
-    input      [31:0] PWDATA, PADDR,
-    input      [3:0]  PSTRB,
+    input PCLK, PRESETn, PSEL,
+    input PWRITE, PENABLE,
+    input [31:0] PWDATA, PADDR,
+    input [3:0]  PSTRB,
     output reg [31:0] PRDATA,
-    output reg        PREADY,
-    output reg        PSLVERR
+    output reg PREADY,
+    output reg PSLVERR
 );
-    localparam [cnt_w-1:0] wait_states = 3;   // must be at least 1
-    reg [31:0]      reg0, reg1;
+    localparam [cnt_w-1:0] wait_states = 3;  // must be at least 1
+    reg [31:0] reg0, reg1;
     reg [cnt_w-1:0] count;
 
     // Only the lower 8 bits are getting decoded, so 0x100 aliases to reg0, 0x204 aliases to reg1
@@ -25,7 +25,7 @@ module APB_slave_wait #(parameter cnt_w = 4)
         end
         else if (PSEL && PENABLE && !PREADY) begin   // waiting in ACCESS
             if (count == 0) PREADY <= 1'b1;
-            else            count  <= count - 1'b1;
+            else count  <= count - 1'b1;
         end
         else begin                                   // idle, setup or completion
             PREADY <= 1'b0;
