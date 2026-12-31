@@ -17,7 +17,7 @@ module APB_slave_wait #(parameter cnt_w = 4)
     // Only the lower 8 bits are getting decoded, so 0x100 aliases to reg0, 0x204 aliases to reg1
     wire addr_valid = (PADDR[7:0] == 8'h00) || (PADDR[7:0] == 8'h04);
 
-    // Wait-state logic
+    // Wait-state logic(counter based mechanism)
     always @(posedge PCLK or negedge PRESETn) begin
         if (!PRESETn) begin
             PREADY <= 1'b0;
